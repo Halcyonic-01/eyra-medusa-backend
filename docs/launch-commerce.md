@@ -312,6 +312,21 @@ variant id, and the cart is re-read from Medusa after every change.
 To try it locally with sample products (not for production):
 `npx medusa exec ./src/scripts/seed-variant-demo.ts`
 
+## Product types (storefront categories)
+
+The storefront groups products by their Medusa **product type**: Rings,
+Pendants, Bracelets, Anklets and Earrings each have a collection page
+(`/collections/<plural>`), a Type filter entry, a footer link and a parcel
+weight. Medusa product categories are used only for who a piece is for (MEN,
+WOMEN, COUPLE), which drives For Her and For Him.
+
+- Create any missing type with
+  `npx medusa exec ./src/scripts/setup-product-types.ts`. It only creates what
+  is missing and treats `earring` and `Earrings` as the same type.
+- To list an earring, set the product's type to `Earrings` in the admin and,
+  optionally, add it to the WOMEN or MEN category.
+- Earrings weigh 6 g by default (`SHIP_WEIGHT_EARRING_G` on the storefront).
+
 ## The complimentary tote bag
 
 Orders with items worth strictly more than ₹1,499 get a complimentary tote bag
