@@ -519,7 +519,7 @@ medusaIntegrationTestRunner({
             refund_method: "original",
             refund_status: "initiated",
             status: "completed",
-            razorpay_refund_id: refund.id,
+            provider_refund_id: refund.id,
             paid_online: 2000,
             refund_amount: 2000,
             completed_at: new Date(),

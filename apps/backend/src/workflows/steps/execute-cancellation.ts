@@ -198,7 +198,7 @@ export const executeCancellationStep = createStep(
         await service.updateOrderCancellations({
           id: cancellation.id,
           refund_status: refundStatus,
-          razorpay_refund_id: refundId,
+          provider_refund_id: refundId,
           refund_error: refundError,
         })
       }

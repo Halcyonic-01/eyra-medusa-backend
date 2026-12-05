@@ -93,7 +93,7 @@ export async function verifyLateRefunds(container: MedusaContainer, clock: Clock
 type Cancellation = {
   id: string
   order_id: string
-  razorpay_refund_id: string | null
+  provider_refund_id: string | null
   refund_amount: number
   completed_at: Date | string | null
   created_at: Date | string
@@ -106,7 +106,7 @@ export async function verifyCancellationRefunds(container: MedusaContainer, cloc
     refund_method: "original",
     refund_status: "initiated",
     refund_verified_at: null,
-    razorpay_refund_id: clock.refundId ?? { $ne: null },
+    provider_refund_id: clock.refundId ?? { $ne: null },
   }
   if (!clock.refundId) filters.$or = [{ refund_checked_at: null }, { refund_checked_at: { $lt: dueBefore(clock) } }]
   const rows = (await service.listOrderCancellations(filters as never, { order: { refund_checked_at: "ASC NULLS FIRST" }, take: BATCH })) as unknown as Cancellation[]
@@ -118,7 +118,7 @@ export async function verifyCancellationRefunds(container: MedusaContainer, cloc
     const outcome = await gateway.refundStatus({
       payment_ref: context?.payment_ref ?? null,
       attempt_ref: context?.attempt_ref ?? null,
-      refund_id: row.razorpay_refund_id as string,
+      refund_id: row.provider_refund_id as string,
     })
     tally(result, outcome)
     if (outcome === "processed") {
@@ -128,8 +128,8 @@ export async function verifyCancellationRefunds(container: MedusaContainer, cloc
     const stale = outcome !== "failed" && tooOld(row.completed_at ?? row.created_at, clock)
     if (outcome === "failed" || stale) {
       const why = outcome === "failed"
-        ? `The provider failed refund ${row.razorpay_refund_id}`
-        : `Refund ${row.razorpay_refund_id} not paid out after ${VERIFY_DAYS} days`
+        ? `The provider failed refund ${row.provider_refund_id}`
+        : `Refund ${row.provider_refund_id} not paid out after ${VERIFY_DAYS} days`
       // "failed" is what staff retry from; the retry sends a new refund (a failed one never counts).
       await service.updateOrderCancellations({
         id: row.id,

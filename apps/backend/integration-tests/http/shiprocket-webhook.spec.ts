@@ -167,7 +167,7 @@ medusaIntegrationTestRunner({
 
           const result = (await metadataOf(placed.orderId)).rto_refund
           expect(result).toMatchObject({ status: "refunded", refund_online: 1901, refund_wallet: 0 })
-          expect(result.razorpay_refund_id).toMatch(/^rfnd_FAKE_rto-crn_/)
+          expect(result.provider_refund_id).toMatch(/^rfnd_FAKE_rto-crn_/)
         })
 
         it("tells a person when an online payment was never recorded as captured, instead of refunding nothing", async () => {

@@ -31,7 +31,7 @@ type Cancellation = {
   status: "processing" | "completed" | "needs_attention"
   refund_status: "not_needed" | "pending" | "initiated" | "credited" | "failed" | "unverified"
   refund_error: string | null
-  razorpay_refund_id: string | null
+  provider_refund_id: string | null
 }
 
 type Standing = { ok: boolean; kind?: string; reason?: string; message?: string }
@@ -439,10 +439,10 @@ const OrderDispatchWidget = ({ data: order }: DetailWidgetProps<AdminOrder>) => 
               {REFUND_LABELS[cancellation.refund_status].label}
             </Badge>
           </Row>
-          {cancellation.razorpay_refund_id && (
+          {cancellation.provider_refund_id && (
             <Row label="Razorpay refund">
               <Text size="small" leading="compact">
-                {cancellation.razorpay_refund_id}
+                {cancellation.provider_refund_id}
               </Text>
             </Row>
           )}

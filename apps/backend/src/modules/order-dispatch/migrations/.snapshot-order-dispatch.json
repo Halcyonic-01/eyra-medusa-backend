@@ -396,8 +396,8 @@
           ],
           "mappedType": "enum"
         },
-        "razorpay_refund_id": {
-          "name": "razorpay_refund_id",
+        "provider_refund_id": {
+          "name": "provider_refund_id",
           "type": "text",
           "unsigned": false,
           "autoincrement": false,

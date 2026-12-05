@@ -177,13 +177,13 @@ export async function processReturnedParcel(container: MedusaContainer, orderId:
         refund_online: toOnline,
         refund_wallet: toWallet,
         error: `Wallet credit failed: ${errors[0].error?.message ?? "unknown"}`,
-      }, { razorpay_refund_id: refundId })
+      }, { provider_refund_id: refundId })
     }
   }
 
   const refunded = await finish(
     { status: "refunded", credit_note_number: noteNumber, refund_online: rupees(toOnline * 100), refund_wallet: toWallet, error: null },
-    { razorpay_refund_id: refundId }
+    { provider_refund_id: refundId }
   )
   // The customer is told the online part is on its way. The wallet part has its own email.
   if (refunded.refund_online > 0) {

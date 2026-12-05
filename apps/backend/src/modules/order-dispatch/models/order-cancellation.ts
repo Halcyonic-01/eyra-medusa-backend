@@ -41,7 +41,7 @@ export const OrderCancellation = model
     refund_status: model
       .enum(["not_needed", "pending", "initiated", "credited", "failed", "unverified"])
       .default("pending"),
-    razorpay_refund_id: model.text().nullable(),
+    provider_refund_id: model.text().nullable(),
     wallet_transaction_id: model.text().nullable(),
     refund_error: model.text().nullable(),
     /** Minutes between the order being placed and cancelled, to tune the window. */

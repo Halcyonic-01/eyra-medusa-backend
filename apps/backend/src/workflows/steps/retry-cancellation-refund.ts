@@ -51,7 +51,7 @@ export const retryCancellationRefundStep = createStep(
     type RefundStatus = "not_needed" | "pending" | "initiated" | "credited" | "failed" | "unverified"
     let refundStatus: RefundStatus = record.refund_status
     let refundError: string | null = record.refund_error ?? null
-    let refundId: string | null = record.razorpay_refund_id ?? null
+    let refundId: string | null = record.provider_refund_id ?? null
     let walletTransactionId: string | null = record.wallet_transaction_id ?? null
     const refundAmount = toNumber(record.refund_amount)
 
@@ -123,7 +123,7 @@ export const retryCancellationRefundStep = createStep(
       status: resolved ? "completed" : "needs_attention",
       refund_status: refundStatus,
       refund_error: refundError,
-      razorpay_refund_id: refundId,
+      provider_refund_id: refundId,
       wallet_transaction_id: walletTransactionId,
       completed_at: resolved ? new Date() : null,
     })

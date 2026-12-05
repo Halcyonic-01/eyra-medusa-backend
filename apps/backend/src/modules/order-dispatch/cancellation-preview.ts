@@ -27,7 +27,7 @@ export type CancellationSummary = {
   status: "processing" | "completed" | "needs_attention"
   refund_status: "not_needed" | "pending" | "initiated" | "credited" | "failed" | "unverified"
   refund_error: string | null
-  razorpay_refund_id: string | null
+  provider_refund_id: string | null
   wallet_expires_at: string | null
   created_at: string
   completed_at: string | null
@@ -91,7 +91,7 @@ export async function loadCancellationSummary(
     status: record.status,
     refund_status: record.refund_status,
     refund_error: record.refund_error ?? null,
-    razorpay_refund_id: record.razorpay_refund_id ?? null,
+    provider_refund_id: record.provider_refund_id ?? null,
     wallet_expires_at: walletExpiresAt,
     created_at: new Date(record.created_at).toISOString(),
     completed_at: record.completed_at ? new Date(record.completed_at).toISOString() : null,
